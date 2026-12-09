@@ -79,6 +79,7 @@
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .btn-read-active { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+    .btn-bookmark-active { background: #d97706; color: #ffffff; border-color: #d97706; }
 
     .notice {
       display: none; margin-top: 12px; padding: 8px 12px; border-radius: 8px;
@@ -87,7 +88,7 @@
     .notice.show { display: block; }
 
     /* KPI Strip */
-    .kpi-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
     .kpi-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-val { font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -117,7 +118,7 @@
     .hist-lbl { font-size: 11px; color: var(--muted); margin-top: 5px; font-family: ui-monospace, monospace; }
 
     /* Filters */
-    .filter-top { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .search-box {
       flex: 1 1 320px; padding: 9px 12px; border-radius: 8px; font-size: 14px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;
@@ -127,10 +128,10 @@
       padding: 8px 10px; border-radius: 8px; font-size: 12px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;
     }
-    .filter-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .filter-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
     .field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
     .filter-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--muted); }
-    .footer-actions { display: flex; gap: 14px; align-items: center; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; padding: 0; }
     .link-btn:hover { text-decoration: underline; }
     .link-btn-muted { color: var(--muted); font-weight: 500; }
@@ -148,6 +149,7 @@
     tbody tr:hover { background: var(--surface-2); }
     tbody tr.row-read { opacity: 0.72; }
     tbody tr.row-read .title-cell { text-decoration: line-through; text-decoration-color: var(--subtle); }
+    tbody tr.row-bookmarked td:first-child { box-shadow: inset 3px 0 0 #d97706; }
     .title-cell { font-weight: 600; color: var(--text); line-height: 1.35; }
     .sum-preview {
       font-size: 12px; color: var(--muted); margin-top: 3px;
@@ -165,6 +167,18 @@
     }
     .read-check:hover { border-color: #16a34a; }
     .read-check.is-read { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+
+    .bookmark-btn {
+      width: 24px; height: 24px; border-radius: 6px; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--subtle);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .bookmark-btn svg { width: 13px; height: 13px; display: block; }
+    .bookmark-btn:hover { border-color: #d97706; color: #d97706; }
+    .bookmark-btn.is-bookmarked { background: #d97706; border-color: #d97706; color: #ffffff; }
+
+    .btn-icon-svg { width: 13px; height: 13px; display: inline-block; flex-shrink: 0; }
 
     /* Pills */
     .pill {
@@ -198,7 +212,7 @@
     }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
     .modal-head h2 { margin: 4px 0 0; font-size: 18px; line-height: 1.3; }
-    .modal-head-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .modal-head-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
     .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .score-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
     .score-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
@@ -218,7 +232,7 @@
     @media (max-width: 1120px) {
       .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .charts-grid { grid-template-columns: 1fr; }
-      .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -237,12 +251,12 @@
           <div class="eyebrow">OSU NLP GUI-Agents-Paper-List · 2026 Canonical Audit</div>
           <h1>2026 GUI Agent Papers — Peer Review Explorer</h1>
           <p class="subtitle">
-            All 524 canonical 2026 GUI agent papers individually downloaded, full-text reviewed (522 scored, 2 anti-bot blocked), and graded on the 1–4 four-axis rubric. Mark papers as read — stored automatically in your browser.
+            All 524 canonical 2026 GUI agent papers individually downloaded, full-text reviewed (522 scored, 2 anti-bot blocked), and graded on the 1–4 four-axis rubric. Mark papers as read or bookmark them — stored automatically in your browser.
           </p>
         </div>
         <div class="header-actions">
-          <button id="btnExportRead" class="btn" title="Save your read list to a JSON file">Backup Read List</button>
-          <button id="btnImportRead" class="btn" title="Restore read papers from JSON">Restore Read List</button>
+          <button id="btnExportRead" class="btn" title="Save your read list and bookmarks to a JSON file">Backup Lists</button>
+          <button id="btnImportRead" class="btn" title="Restore read papers and bookmarks from JSON">Restore Lists</button>
           <input id="importReadInput" type="file" accept="application/json,.json" style="display:none;" />
           <a href="./all_2026_scores.csv" download class="btn">Full CSV</a>
           <a href="./all_2026_reviews.json" download class="btn">JSON</a>
@@ -251,7 +265,7 @@
         </div>
       </div>
       <div id="storageNotice" class="notice">
-        Browser localStorage is unavailable in this browsing context — read marks stay active in this tab and can be saved/restored using Backup/Restore Read List.
+        Browser localStorage is unavailable in this browsing context — read marks and bookmarks stay active in this tab and can be saved/restored using Backup/Restore Lists.
       </div>
       <div id="kpiGrid" class="kpi-grid"></div>
     </header>
@@ -282,9 +296,11 @@
     <section class="card card-pad">
       <div class="filter-top">
         <input id="searchInput" class="search-box" type="search" placeholder="Search title, authors, institutions, summary, or 4-axis rationale..." />
+        <button id="btnQuickBookmarks" class="btn" type="button" title="Toggle Bookmarked Only filter" aria-pressed="false">Bookmarked (0)</button>
         <select id="sortSelect">
           <option value="rank_asc">Sort: Highest Score</option>
           <option value="rank_desc">Sort: Lowest Score</option>
+          <option value="bookmarked_first">Sort: Bookmarked First (by Score)</option>
           <option value="unread_first">Sort: Unread First (by Score)</option>
           <option value="date_desc">Sort: Newest First</option>
           <option value="date_asc">Sort: Oldest First</option>
@@ -300,6 +316,13 @@
             <option value="">All</option>
             <option value="unread">Unread Only</option>
             <option value="read">Read Only</option>
+          </select>
+        </label>
+        <label class="field">Bookmarks
+          <select id="bookmarkFilter">
+            <option value="">All</option>
+            <option value="bookmarked">Bookmarked Only</option>
+            <option value="unbookmarked">Not Bookmarked</option>
           </select>
         </label>
         <label class="field">Environment
@@ -338,6 +361,7 @@
       <div class="filter-footer">
         <span id="resultSummary">Loading 524 paper reviews...</span>
         <div class="footer-actions">
+          <button id="clearBookmarksBtn" class="link-btn link-btn-muted">Clear all bookmarks</button>
           <button id="clearReadBtn" class="link-btn link-btn-muted">Clear all read marks</button>
           <button id="resetBtn" class="link-btn">Reset all filters</button>
         </div>
@@ -349,7 +373,8 @@
         <table>
           <thead>
             <tr>
-              <th class="center" style="width:52px;" title="Mark paper as read">Read</th>
+              <th class="center" style="width:50px;" title="Mark paper as read">Read</th>
+              <th class="center" style="width:50px;" title="Bookmark paper">Save</th>
               <th style="width:46px;">#</th>
               <th>Paper (click row for full 4-axis review)</th>
               <th class="center" style="width:74px;">Avg</th>
@@ -362,7 +387,7 @@
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="10" class="loading-state">Loading all 524 paper reviews...</td></tr>
+            <tr><td colspan="11" class="loading-state">Loading all 524 paper reviews...</td></tr>
           </tbody>
         </table>
       </div>
@@ -378,6 +403,7 @@
           <h2 id="mTitle"></h2>
         </div>
         <div class="modal-head-actions">
+          <button id="modalBookmarkBtn" class="btn" type="button">Bookmark</button>
           <button id="modalReadBtn" class="btn" type="button">Mark as Read</button>
           <button id="closeModalBtn" class="btn" type="button">Close</button>
         </div>
@@ -388,6 +414,7 @@
 
   <script>
     const STORAGE_KEY = "gui_papers_2026_read_v1";
+    const BOOKMARK_STORAGE_KEY = "gui_papers_2026_bookmarks_v1";
     const PAGE_SIZE = 50;
     let PAPERS = [];
     let filtered = [];
@@ -395,17 +422,37 @@
     let activeModalSlug = null;
     let storageAvailable = true;
     let readSlugs = new Set();
+    let bookmarkedSlugs = new Set();
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const bookmarkSvg = (filled) => `<svg class="btn-icon-svg" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
 
-    function loadReadState() {
+    function parseStoredSlugs(raw) {
+      if (!raw) return new Set();
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) readSlugs = new Set(arr.filter((x) => typeof x === "string"));
-        }
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return new Set(arr.filter((x) => typeof x === "string"));
+      } catch (e) {}
+      return new Set();
+    }
+
+    function loadLocalState() {
+      try {
+        readSlugs = parseStoredSlugs(window.localStorage.getItem(STORAGE_KEY));
+        bookmarkedSlugs = parseStoredSlugs(window.localStorage.getItem(BOOKMARK_STORAGE_KEY));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSlugs]));
+        window.localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify([...bookmarkedSlugs]));
+      } catch (e) {
+        storageAvailable = false;
+        $("storageNotice").classList.add("show");
+      }
+      syncQuickBookmarkBtn();
+    }
+
+    function saveReadState() {
+      if (!storageAvailable) return;
+      try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSlugs]));
       } catch (e) {
         storageAvailable = false;
@@ -413,10 +460,10 @@
       }
     }
 
-    function saveReadState() {
+    function saveBookmarkState() {
       if (!storageAvailable) return;
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSlugs]));
+        window.localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify([...bookmarkedSlugs]));
       } catch (e) {
         storageAvailable = false;
         $("storageNotice").classList.add("show");
@@ -430,11 +477,35 @@
       btn.textContent = isRead ? "✓ Read" : "Mark as Read";
     }
 
+    function syncModalBookmarkBtn(slug) {
+      const btn = $("modalBookmarkBtn");
+      const isSaved = bookmarkedSlugs.has(slug);
+      btn.classList.toggle("btn-bookmark-active", isSaved);
+      btn.setAttribute("aria-pressed", String(isSaved));
+      btn.innerHTML = `${bookmarkSvg(isSaved)} ${isSaved ? "Bookmarked" : "Bookmark"}`;
+    }
+
+    function syncQuickBookmarkBtn() {
+      const btn = $("btnQuickBookmarks");
+      const active = $("bookmarkFilter").value === "bookmarked";
+      btn.classList.toggle("btn-bookmark-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.innerHTML = `${bookmarkSvg(active || bookmarkedSlugs.size > 0)} Bookmarked (${bookmarkedSlugs.size})`;
+    }
+
     function toggleRead(slug) {
       if (readSlugs.has(slug)) readSlugs.delete(slug);
       else readSlugs.add(slug);
       saveReadState();
       if (activeModalSlug === slug) syncModalReadBtn(slug);
+      applyFilters(false);
+    }
+
+    function toggleBookmark(slug) {
+      if (bookmarkedSlugs.has(slug)) bookmarkedSlugs.delete(slug);
+      else bookmarkedSlugs.add(slug);
+      saveBookmarkState();
+      if (activeModalSlug === slug) syncModalBookmarkBtn(slug);
       applyFilters(false);
     }
 
@@ -464,9 +535,11 @@
       const mC = mean(scored.map((p) => p.scores.clarity_reproducibility));
       const pubPct = scored.length ? Math.round(100 * scored.filter((p) => (p.artifacts_released || "").toLowerCase().includes("http")).length / scored.length) + "%" : "—";
       const readPct = PAPERS.length ? Math.round(100 * readSlugs.size / PAPERS.length) : 0;
+      const bookmarkedInView = list.filter((p) => bookmarkedSlugs.has(p.slug)).length;
 
       const items = [
         ["Read Progress", `${readSlugs.size} / ${PAPERS.length}`, `${readPct}% completed`],
+        ["Bookmarked", `${bookmarkedSlugs.size}`, `${bookmarkedInView} in view`],
         ["Matched", `${list.length} / ${PAPERS.length}`, `${scored.length} scored`],
         ["Mean Score", `${avg} / 4.0`, `≥3.25: ${scored.filter((p) => p.average_score >= 3.25).length}`],
         ["Soundness", mS, `4/4: ${scored.filter((p) => p.scores.soundness === 4).length}`],
@@ -531,6 +604,7 @@
     function applyFilters(resetPage = true) {
       const q = $("searchInput").value.trim().toLowerCase();
       const readF = $("readFilter").value;
+      const bookmarkF = $("bookmarkFilter").value;
       const env = $("envFilter").value;
       const type = $("typeFilter").value;
       const minS = Number($("minS").value);
@@ -544,6 +618,9 @@
         const isRead = readSlugs.has(p.slug);
         if (readF === "read" && !isRead) return false;
         if (readF === "unread" && isRead) return false;
+        const isBookmarked = bookmarkedSlugs.has(p.slug);
+        if (bookmarkF === "bookmarked" && !isBookmarked) return false;
+        if (bookmarkF === "unbookmarked" && isBookmarked) return false;
         if (env && !(p.envs || []).includes(env)) return false;
         if (type && p.paper_type !== type) return false;
         const hasUrl = (p.artifacts_released || "").toLowerCase().includes("http");
@@ -570,6 +647,11 @@
         switch (sort) {
           case "rank_asc": return (a.rank ?? 9999) - (b.rank ?? 9999);
           case "rank_desc": return (b.full_text_accessed ? b.rank : -1) - (a.full_text_accessed ? a.rank : -1);
+          case "bookmarked_first": {
+            const ab = bookmarkedSlugs.has(a.slug) ? 0 : 1;
+            const bb = bookmarkedSlugs.has(b.slug) ? 0 : 1;
+            return ab - bb || (a.rank ?? 9999) - (b.rank ?? 9999);
+          }
           case "unread_first": {
             const ar = readSlugs.has(a.slug) ? 1 : 0;
             const br = readSlugs.has(b.slug) ? 1 : 0;
@@ -586,6 +668,7 @@
       });
 
       if (resetPage) currentPage = 1;
+      syncQuickBookmarkBtn();
       renderKPIs(filtered);
       renderCharts(filtered);
       renderTable();
@@ -597,20 +680,26 @@
       const start = (currentPage - 1) * PAGE_SIZE;
       const slice = filtered.slice(start, start + PAGE_SIZE);
       const readInFiltered = filtered.filter((p) => readSlugs.has(p.slug)).length;
+      const bookmarkedInFiltered = filtered.filter((p) => bookmarkedSlugs.has(p.slug)).length;
 
-      $("resultSummary").textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE_SIZE, filtered.length)} of ${filtered.length} matching papers (${readInFiltered} read)`;
+      $("resultSummary").textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PAGE_SIZE, filtered.length)} of ${filtered.length} matching papers (${readInFiltered} read, ${bookmarkedInFiltered} bookmarked)`;
 
       $("tableBody").innerHTML = slice.map((p) => {
         const isRead = readSlugs.has(p.slug);
+        const isBookmarked = bookmarkedSlugs.has(p.slug);
+        const rowClass = [isRead ? "row-read" : "", isBookmarked ? "row-bookmarked" : ""].filter(Boolean).join(" ");
         const sc = p.scores || {};
         const inst = (p.institutions || []).slice(0, 3).join(", ");
         const avgHtml = p.full_text_accessed
           ? `<div style="font-weight:700;" class="mono">${p.average_score.toFixed(2)}</div><div class="muted-xs mono">${p.total_score}/16</div>`
           : `<span class="pill p1">BLOCKED</span>`;
         return `
-          <tr class="${isRead ? "row-read" : ""}" data-slug="${esc(p.slug)}">
+          <tr class="${rowClass}" data-slug="${esc(p.slug)}">
             <td class="center">
-              <button type="button" class="read-check ${isRead ? "is-read" : ""}" data-toggle-read="${esc(p.slug)}" aria-label="${isRead ? "Mark as unread" : "Mark as read"}" title="${isRead ? "Marked as read — click to undo" : "Mark as read"}">✓</button>
+              <button type="button" class="read-check ${isRead ? "is-read" : ""}" data-toggle-read="${esc(p.slug)}" aria-pressed="${isRead}" aria-label="${isRead ? "Mark as unread" : "Mark as read"}" title="${isRead ? "Marked as read — click to undo" : "Mark as read"}">✓</button>
+            </td>
+            <td class="center">
+              <button type="button" class="bookmark-btn ${isBookmarked ? "is-bookmarked" : ""}" data-toggle-bookmark="${esc(p.slug)}" aria-pressed="${isBookmarked}" aria-label="${isBookmarked ? "Remove bookmark" : "Bookmark paper"}" title="${isBookmarked ? "Bookmarked — click to remove" : "Bookmark paper"}">${bookmarkSvg(isBookmarked)}</button>
             </td>
             <td class="mono muted-xs">${p.rank ?? "—"}</td>
             <td>
@@ -630,12 +719,19 @@
             <td class="hide-sm mono muted-xs">${esc(p.dateISO)}</td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="10" class="loading-state">No papers match your current filters.</td></tr>`;
+      }).join("") || `<tr><td colspan="11" class="loading-state">No papers match your current filters.</td></tr>`;
 
       $("tableBody").querySelectorAll("button[data-toggle-read]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           toggleRead(btn.dataset.toggleRead);
+        });
+      });
+
+      $("tableBody").querySelectorAll("button[data-toggle-bookmark]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.dataset.toggleBookmark);
         });
       });
 
@@ -659,6 +755,7 @@
       if (!p) return;
       activeModalSlug = slug;
       syncModalReadBtn(slug);
+      syncModalBookmarkBtn(slug);
       const sc = p.scores || {};
       const rat = p.rationale || {};
       $("mMeta").innerHTML = `${p.rank ? `Rank #${p.rank}` : "BLOCKED"} · ${esc(p.dateISO)} · ${esc((p.envs || []).join(", "))} · ${esc(p.paper_type)} · Source: <code>${esc(p.fetch_source)}</code>`;
@@ -719,12 +816,13 @@
     }
 
     function exportFilteredCsv() {
-      const headers = ["rank", "read", "slug", "title", "dateISO", "envs", "paper_type", "soundness", "originality", "significance", "clarity_reproducibility", "total_score", "average_score", "artifacts_released", "link"];
+      const headers = ["rank", "read", "bookmarked", "slug", "title", "dateISO", "envs", "paper_type", "soundness", "originality", "significance", "clarity_reproducibility", "total_score", "average_score", "artifacts_released", "link"];
       const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const rows = [headers.join(",")].concat(filtered.map((p) => {
         const sc = p.scores || {};
         return [
-          p.rank ?? "", readSlugs.has(p.slug) ? "true" : "false", p.slug, p.title, p.dateISO, (p.envs || []).join("; "), p.paper_type,
+          p.rank ?? "", readSlugs.has(p.slug) ? "true" : "false", bookmarkedSlugs.has(p.slug) ? "true" : "false",
+          p.slug, p.title, p.dateISO, (p.envs || []).join("; "), p.paper_type,
           sc.soundness ?? "", sc.originality ?? "", sc.significance ?? "", sc.clarity_reproducibility ?? "",
           p.total_score ?? "", p.average_score ?? "", p.artifacts_released ?? "", p.link
         ].map(q).join(",");
@@ -736,21 +834,27 @@
       a.click();
     }
 
-    function exportReadList() {
-      const payload = { version: 1, exportedAt: new Date().toISOString(), readSlugs: [...readSlugs] };
+    function exportSavedLists() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        readSlugs: [...readSlugs],
+        bookmarkedSlugs: [...bookmarkedSlugs],
+      };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `gui_papers_2026_read_${readSlugs.size}.json`;
+      a.download = `gui_papers_2026_lists_${readSlugs.size}read_${bookmarkedSlugs.size}bookmarked.json`;
       a.click();
     }
 
     $("modalReadBtn").addEventListener("click", () => { if (activeModalSlug) toggleRead(activeModalSlug); });
+    $("modalBookmarkBtn").addEventListener("click", () => { if (activeModalSlug) toggleBookmark(activeModalSlug); });
     $("closeModalBtn").addEventListener("click", () => { $("detailModal").classList.remove("open"); activeModalSlug = null; });
     $("detailModal").addEventListener("click", (e) => { if (e.target === $("detailModal")) { $("detailModal").classList.remove("open"); activeModalSlug = null; } });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("detailModal").classList.remove("open"); activeModalSlug = null; } });
     $("btnExportFiltered").addEventListener("click", exportFilteredCsv);
-    $("btnExportRead").addEventListener("click", exportReadList);
+    $("btnExportRead").addEventListener("click", exportSavedLists);
     $("btnImportRead").addEventListener("click", () => $("importReadInput").click());
     $("importReadInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -759,38 +863,59 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.readSlugs) ? parsed.readSlugs : []);
+          const readList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.readSlugs) ? parsed.readSlugs : []);
+          const bookmarkList = Array.isArray(parsed?.bookmarkedSlugs) ? parsed.bookmarkedSlugs : [];
           const valid = new Set(PAPERS.map((p) => p.slug));
-          list.forEach((s) => { if (valid.has(s)) readSlugs.add(s); });
+          readList.forEach((s) => { if (valid.has(s)) readSlugs.add(s); });
+          bookmarkList.forEach((s) => { if (valid.has(s)) bookmarkedSlugs.add(s); });
           saveReadState();
+          saveBookmarkState();
+          if (activeModalSlug) {
+            syncModalReadBtn(activeModalSlug);
+            syncModalBookmarkBtn(activeModalSlug);
+          }
           applyFilters(false);
         } catch (err) {
-          alert("Could not parse read-list JSON file.");
+          alert("Could not parse backup JSON file.");
         }
         e.target.value = "";
       };
       reader.readAsText(file);
+    });
+    $("btnQuickBookmarks").addEventListener("click", () => {
+      $("bookmarkFilter").value = $("bookmarkFilter").value === "bookmarked" ? "" : "bookmarked";
+      applyFilters(true);
+    });
+    $("clearBookmarksBtn").addEventListener("click", () => {
+      if (bookmarkedSlugs.size === 0) return;
+      if (confirm(`Clear all ${bookmarkedSlugs.size} bookmarks?`)) {
+        bookmarkedSlugs.clear();
+        saveBookmarkState();
+        if (activeModalSlug) syncModalBookmarkBtn(activeModalSlug);
+        applyFilters(false);
+      }
     });
     $("clearReadBtn").addEventListener("click", () => {
       if (readSlugs.size === 0) return;
       if (confirm(`Clear all ${readSlugs.size} read marks?`)) {
         readSlugs.clear();
         saveReadState();
+        if (activeModalSlug) syncModalReadBtn(activeModalSlug);
         applyFilters(false);
       }
     });
     $("resetBtn").addEventListener("click", () => {
       $("searchInput").value = "";
-      ["readFilter", "envFilter", "typeFilter", "artFilter"].forEach((id) => $(id).value = "");
+      ["readFilter", "bookmarkFilter", "envFilter", "typeFilter", "artFilter"].forEach((id) => $(id).value = "");
       ["minS", "minO", "minSig", "minC"].forEach((id) => $(id).value = "0");
       $("sortSelect").value = "rank_asc";
       applyFilters(true);
     });
-    ["searchInput", "sortSelect", "readFilter", "envFilter", "typeFilter", "minS", "minO", "minSig", "minC", "artFilter"].forEach((id) => {
+    ["searchInput", "sortSelect", "readFilter", "bookmarkFilter", "envFilter", "typeFilter", "minS", "minO", "minSig", "minC", "artFilter"].forEach((id) => {
       $(id).addEventListener(id === "searchInput" ? "input" : "change", () => applyFilters(true));
     });
 
-    loadReadState();
+    loadLocalState();
     fetch("./all_2026_reviews.json")
       .then((r) => r.json())
       .then((data) => {
@@ -806,7 +931,7 @@
         applyFilters(true);
       })
       .catch((err) => {
-        $("tableBody").innerHTML = `<tr><td colspan="10" class="loading-state">Failed to load paper data: ${esc(err.message)}</td></tr>`;
+        $("tableBody").innerHTML = `<tr><td colspan="11" class="loading-state">Failed to load paper data: ${esc(err.message)}</td></tr>`;
       });
   </script>
 </body>

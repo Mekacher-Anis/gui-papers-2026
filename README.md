@@ -5,7 +5,7 @@ Interactive explorer covering all **524 canonical 2026 GUI agent papers** from t
 ## Features
 - Search across titles, authors, institutions, summaries, and 4-axis rationales
 - Multi-axis score filters, environment/paper-type/artifact filters, and live histograms
-- Per-paper **Mark as Read** tracking persisted in browser `localStorage` (plus JSON backup/restore)
+- Per-paper **Mark as Read** and **Bookmark** tracking persisted in browser `localStorage` (plus JSON backup/restore)
 - Full CSV and JSON dataset downloads included (`all_2026_scores.csv`, `all_2026_reviews.json`)
 
 ## Hosting on GitHub Pages
