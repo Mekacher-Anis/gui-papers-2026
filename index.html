@@ -26,6 +26,7 @@
       --radius: 12px;
     }
     html.dark {
+      color-scheme: dark;
       --bg: #0b1120;
       --surface: #111827;
       --surface-2: #1e293b;
@@ -195,6 +196,40 @@
       display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px;
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin: 0 4px 4px 0;
     }
+
+    /* Artifact Link Chips */
+    .artifact-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; align-items: center; }
+    .artifact-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; line-height: 1.45;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      text-decoration: none; transition: border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.15s;
+      max-width: 100%;
+    }
+    .artifact-chip:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1); }
+    html.dark .artifact-chip:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+    .artifact-chip-lg { padding: 4px 10px; font-size: 12px; gap: 6px; }
+    .artifact-chip .art-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
+    .art-icon { width: 13px; height: 13px; flex-shrink: 0; display: inline-block; }
+    .artifact-chip-lg .art-icon { width: 15px; height: 15px; }
+    .art-ext { width: 10px; height: 10px; opacity: 0.5; flex-shrink: 0; }
+    .artifact-chip:hover .art-ext { opacity: 0.9; }
+    .art-github { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.18); color: var(--text); }
+    html.dark .art-github { background: rgba(241, 245, 249, 0.08); border-color: rgba(241, 245, 249, 0.2); }
+    .art-hf { background: rgba(245, 158, 11, 0.13); border-color: rgba(217, 119, 6, 0.34); color: #92400e; }
+    html.dark .art-hf { background: rgba(251, 191, 36, 0.13); border-color: rgba(251, 191, 36, 0.36); color: #fcd34d; }
+    .art-web { background: var(--accent-soft); border-color: rgba(37, 99, 235, 0.28); color: var(--accent); }
+    .art-code { background: rgba(124, 58, 237, 0.11); border-color: rgba(124, 58, 237, 0.28); color: #6d28d9; }
+    html.dark .art-code { color: #c4b5fd; border-color: rgba(196, 181, 253, 0.32); }
+    .art-data { background: rgba(13, 148, 136, 0.11); border-color: rgba(13, 148, 136, 0.28); color: #0f766e; }
+    html.dark .art-data { color: #5eead4; border-color: rgba(94, 234, 212, 0.32); }
+    .art-video { background: rgba(220, 38, 38, 0.11); border-color: rgba(220, 38, 38, 0.28); color: #b91c1c; }
+    html.dark .art-video { color: #fca5a5; border-color: rgba(252, 165, 165, 0.32); }
+    .art-paper { background: var(--ok-soft); border-color: rgba(21, 128, 61, 0.28); color: var(--ok); }
+    .artifact-notes { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+    .modal-artifacts { display: flex; flex-direction: column; gap: 4px; }
+    .modal-artifacts .artifact-links { margin-top: 2px; }
 
     .pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
     .page-btns { display: flex; gap: 8px; }
@@ -427,6 +462,221 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const bookmarkSvg = (filled) => `<svg class="btn-icon-svg" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+
+    const ART_ICONS = {
+      github: `<svg class="art-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.95-.65.07-.64.07-.64 1.06.07 1.61 1.09 1.61 1.09.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.04 10.04 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.51.11 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.62.73.51C19.49 20.58 22.5 16.64 22.5 12c0-5.8-4.7-10.5-10.5-10.5z"/></svg>`,
+      hf: `<svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="8.5" fill="#FFD21E" stroke="#B45309" stroke-width="1.2"/><circle cx="9.2" cy="9.8" r="1.15" fill="#1E293B"/><circle cx="14.8" cy="9.8" r="1.15" fill="#1E293B"/><circle cx="7.4" cy="11.8" r="1.1" fill="#FB923C" opacity="0.75"/><circle cx="16.6" cy="11.8" r="1.1" fill="#FB923C" opacity="0.75"/><path d="M9 13.4c.8 1.5 2 2.1 3 2.1s2.2-.6 3-2.1" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round"/><path d="M4.2 14.2c-.9 1.1-.8 2.7.2 3.7 1 .9 2.5.9 3.6.2.6-.4 1-.9 1.1-1.5" fill="#FFD21E" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 14.2c.9 1.1.8 2.7-.2 3.7-1 .9-2.5.9-3.6.2-.6-.4-1-.9-1.1-1.5" fill="#FFD21E" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      code: `<svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.4L4.8 17.5A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-3L14 8.4V3"/><path d="M7.5 15h9"/></svg>`,
+      cube: `<svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3.5 7.2v9.6L12 21.5l8.5-4.7V7.2L12 2.5z"/><path d="M3.5 7.2 12 12l8.5-4.8M12 12v9.5"/></svg>`,
+      video: `<svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><polygon points="10,9 16,12 10,15" fill="#ffffff"/></svg>`,
+      data: `<svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg>`,
+      paper: `<svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+      web: `<svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>`,
+      ext: `<svg class="art-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`,
+    };
+
+    function classifyArtifactUrl(rawUrl) {
+      let u;
+      try {
+        u = new URL(rawUrl);
+      } catch (e) {
+        return null;
+      }
+      if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+      const host = u.hostname.toLowerCase();
+      const cleanHost = host.replace(/^www\./, "");
+      const pathname = u.pathname.replace(/\/+$/, "");
+      const parts = pathname.split("/").filter(Boolean);
+
+      if (cleanHost === "github.com") {
+        const slug = parts.slice(0, 2).join("/");
+        return {
+          url: rawUrl, cls: "art-github", icon: ART_ICONS.github,
+          shortLabel: "GitHub", disambig: parts[1] || parts[0] || "repo",
+          detailLabel: slug ? `GitHub · ${slug}` : "GitHub",
+        };
+      }
+      if (cleanHost === "huggingface.co" || cleanHost === "hf.co") {
+        let base = "Hugging Face";
+        let slug = parts.slice(0, 2).join("/");
+        let disambig = parts[1] || parts[0] || "model";
+        if (parts[0] === "datasets") {
+          base = "HF Dataset";
+          slug = parts.slice(1, 3).join("/");
+          disambig = parts[2] || parts[1] || "dataset";
+        } else if (parts[0] === "collections") {
+          base = "HF Collection";
+          slug = parts.slice(1, 3).join("/");
+          disambig = parts[2] || parts[1] || "collection";
+        } else if (parts[0] === "spaces") {
+          base = "HF Space";
+          slug = parts.slice(1, 3).join("/");
+          disambig = parts[2] || parts[1] || "space";
+        }
+        return {
+          url: rawUrl, cls: "art-hf", icon: ART_ICONS.hf,
+          shortLabel: base, disambig,
+          detailLabel: slug ? `${base} · ${slug}` : base,
+        };
+      }
+      if (cleanHost === "anonymous.4open.science") {
+        const repo = parts[0] === "r" ? (parts[1] || "") : (parts[0] || "");
+        return {
+          url: rawUrl, cls: "art-code", icon: ART_ICONS.code,
+          shortLabel: "4open", disambig: repo || "repo",
+          detailLabel: repo ? `4open · ${repo}` : "Anonymous 4open",
+        };
+      }
+      if (cleanHost === "modelscope.cn" || cleanHost.endsWith(".modelscope.cn")) {
+        const isDs = parts[0] === "datasets";
+        const base = isDs ? "ModelScope Data" : "ModelScope";
+        const slug = isDs ? parts.slice(1, 3).join("/") : parts.slice(0, 2).join("/");
+        return {
+          url: rawUrl, cls: "art-code", icon: ART_ICONS.cube,
+          shortLabel: base, disambig: parts[parts.length - 1] || "modelscope",
+          detailLabel: slug ? `${base} · ${slug}` : base,
+        };
+      }
+      if (cleanHost === "youtu.be" || cleanHost === "youtube.com" || cleanHost.endsWith(".youtube.com")) {
+        return {
+          url: rawUrl, cls: "art-video", icon: ART_ICONS.video,
+          shortLabel: "YouTube", disambig: "video", detailLabel: "YouTube Video",
+        };
+      }
+      if (cleanHost.includes("zenodo.org") || (cleanHost === "doi.org" && pathname.toLowerCase().includes("zenodo"))) {
+        return {
+          url: rawUrl, cls: "art-data", icon: ART_ICONS.data,
+          shortLabel: "Zenodo", disambig: parts[parts.length - 1] || "zenodo", detailLabel: "Zenodo Archive",
+        };
+      }
+      if (cleanHost === "osf.io" || cleanHost.endsWith(".osf.io")) {
+        return {
+          url: rawUrl, cls: "art-data", icon: ART_ICONS.data,
+          shortLabel: "OSF", disambig: parts[0] || "osf", detailLabel: "OSF Repository",
+        };
+      }
+      if (cleanHost.includes("figshare.com")) {
+        return {
+          url: rawUrl, cls: "art-data", icon: ART_ICONS.data,
+          shortLabel: "Figshare", disambig: "figshare", detailLabel: "Figshare Archive",
+        };
+      }
+      if (cleanHost === "hub.harborframework.com") {
+        const name = parts[parts.length - 1] || "dataset";
+        return {
+          url: rawUrl, cls: "art-data", icon: ART_ICONS.data,
+          shortLabel: "Harbor", disambig: name, detailLabel: `Harbor · ${name}`,
+        };
+      }
+      if (cleanHost === "doi.org") {
+        const doi = parts.join("/");
+        return {
+          url: rawUrl, cls: "art-data", icon: ART_ICONS.data,
+          shortLabel: "DOI", disambig: doi || "doi", detailLabel: doi ? `DOI · ${doi}` : "DOI",
+        };
+      }
+      if (cleanHost === "arxiv.org" || cleanHost.endsWith(".arxiv.org")) {
+        const id = parts[parts.length - 1] || "";
+        return {
+          url: rawUrl, cls: "art-paper", icon: ART_ICONS.paper,
+          shortLabel: "arXiv", disambig: id || "paper", detailLabel: id ? `arXiv · ${id}` : "arXiv",
+        };
+      }
+      if (cleanHost.endsWith(".github.io") || cleanHost === "sites.google.com") {
+        const sub = parts[parts.length - 1] || cleanHost.replace(/\.github\.io$/, "");
+        return {
+          url: rawUrl, cls: "art-web", icon: ART_ICONS.web,
+          shortLabel: "Project Page", disambig: sub,
+          detailLabel: pathname ? `${cleanHost}${pathname}` : cleanHost,
+        };
+      }
+      const shortPath = pathname && pathname.length <= 12 ? `${cleanHost}${pathname}` : cleanHost;
+      const longPath = pathname && pathname.length <= 36 ? `${cleanHost}${pathname}` : cleanHost;
+      return {
+        url: rawUrl, cls: "art-web", icon: ART_ICONS.web,
+        shortLabel: shortPath, disambig: longPath, detailLabel: longPath,
+      };
+    }
+
+    function extractArtifactLinks(raw) {
+      if (!raw) return [];
+      const re = /https?:\/\/[^\s<>"'`]+/gi;
+      const seen = new Set();
+      const items = [];
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const clean = m[0].replace(/[.,;:!?)\]]+$/, "");
+        if (seen.has(clean)) continue;
+        const info = classifyArtifactUrl(clean);
+        if (info) {
+          seen.add(clean);
+          items.push(info);
+        }
+      }
+      const counts = {};
+      items.forEach((it) => { counts[it.shortLabel] = (counts[it.shortLabel] || 0) + 1; });
+      items.forEach((it) => {
+        it.compactLabel = counts[it.shortLabel] > 1 && it.disambig && it.disambig !== it.shortLabel
+          ? `${it.shortLabel}: ${it.disambig}`
+          : it.shortLabel;
+      });
+      return items;
+    }
+
+    function renderArtifactChips(raw, detailed = false) {
+      const links = extractArtifactLinks(raw);
+      if (!links.length) return "";
+      const sizeCls = detailed ? "artifact-chip-lg" : "";
+      const chips = links.map((it) => `
+        <a class="artifact-chip ${it.cls} ${sizeCls}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" title="${esc(it.url)}">
+          ${it.icon}<span class="art-label">${esc(detailed ? it.detailLabel : it.compactLabel)}</span>${detailed ? ART_ICONS.ext : ""}
+        </a>
+      `).join("");
+      return `<div class="artifact-links">${chips}</div>`;
+    }
+
+    function linkifyText(text) {
+      const re = /https?:\/\/[^\s<>"'`]+/gi;
+      let out = "";
+      let last = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        out += esc(text.slice(last, m.index));
+        const rawMatch = m[0];
+        const clean = rawMatch.replace(/[.,;:!?)\]]+$/, "");
+        const trail = rawMatch.slice(clean.length);
+        out += `<a href="${esc(clean)}" target="_blank" rel="noopener noreferrer">${esc(clean)}</a>${esc(trail)}`;
+        last = m.index + rawMatch.length;
+      }
+      out += esc(text.slice(last));
+      return out;
+    }
+
+    function renderModalArtifacts(raw) {
+      const text = (raw || "").trim();
+      if (!text) return `<span>None</span>`;
+      const links = extractArtifactLinks(text);
+      if (!links.length) return `<span>${esc(text)}</span>`;
+
+      const chipsHtml = renderArtifactChips(text, true);
+      const urlRe = /https?:\/\/[^\s<>"'`]+/gi;
+      const prefixWords = /\b(?:project\s*page|project|code|model|models|data|dataset|datasets|demo|homepage|repo|repository|website|video|paper|benchmark(?:\s+environment)?|collection|weights|frozen\s+data\s+and\s+results|and)\b\s*:?/gi;
+      const leftover = text.replace(urlRe, "").replace(prefixWords, "").replace(/[\s,;:|/\-–—•()\[\].]+/g, "");
+      if (!leftover) return chipsHtml;
+
+      const leadUrlsRe = /^(?:\s*(?:(?:project\s*page|project|code|model|models|data|dataset|datasets|demo|homepage|repo|repository|website|video|benchmark(?:\s+environment)?|collection|weights|frozen\s+data\s+and\s+results)\s*:\s*)?https?:\/\/[^\s<>"'`]+[\s,;|/]*)+/i;
+      const tail = text.replace(leadUrlsRe, "").trim();
+      let noteHtml;
+      if (tail && !/https?:\/\//i.test(tail)) {
+        const unwrapped = tail.startsWith("(") && tail.endsWith(")") && tail.indexOf("(", 1) === -1 && tail.indexOf(")") === tail.length - 1
+          ? tail.slice(1, -1).trim()
+          : tail;
+        noteHtml = esc(unwrapped);
+      } else {
+        noteHtml = linkifyText(text);
+      }
+      return `${chipsHtml}<div class="artifact-notes">${noteHtml}</div>`;
+    }
 
     function parseStoredSlugs(raw) {
       if (!raw) return new Set();
@@ -690,6 +940,7 @@
         const rowClass = [isRead ? "row-read" : "", isBookmarked ? "row-bookmarked" : ""].filter(Boolean).join(" ");
         const sc = p.scores || {};
         const inst = (p.institutions || []).slice(0, 3).join(", ");
+        const artChips = renderArtifactChips(p.artifacts_released, false);
         const avgHtml = p.full_text_accessed
           ? `<div style="font-weight:700;" class="mono">${p.average_score.toFixed(2)}</div><div class="muted-xs mono">${p.total_score}/16</div>`
           : `<span class="pill p1">BLOCKED</span>`;
@@ -706,6 +957,7 @@
               <div class="title-cell">${esc(p.title)}</div>
               <div class="sum-preview">${esc(p.summary)}</div>
               ${inst ? `<div class="inst-line">${esc(inst)}</div>` : ""}
+              ${artChips}
             </td>
             <td class="center">${avgHtml}</td>
             <td class="center">${pill(sc.soundness)}</td>
@@ -733,6 +985,10 @@
           e.stopPropagation();
           toggleBookmark(btn.dataset.toggleBookmark);
         });
+      });
+
+      $("tableBody").querySelectorAll("a.artifact-chip").forEach((a) => {
+        a.addEventListener("click", (e) => e.stopPropagation());
       });
 
       $("tableBody").querySelectorAll("tr[data-slug]").forEach((tr) => {
@@ -796,13 +1052,18 @@
         </div>
       ` : "";
 
+      const hasArtLinks = extractArtifactLinks(p.artifacts_released).length > 0;
+      const modalArtHtml = hasArtLinks
+        ? `<div class="modal-artifacts"><div><strong>Artifacts Released:</strong></div>${renderModalArtifacts(p.artifacts_released)}</div>`
+        : `<div><strong>Artifacts Released:</strong> ${esc(p.artifacts_released || "None")}</div>`;
+
       $("mBody").innerHTML = `
         ${scoreHtml}
         <div class="meta-list">
           <div><strong>Authors:</strong> ${esc((p.authors || []).join(", "))}</div>
           ${p.institutions?.length ? `<div><strong>Institutions:</strong> ${esc(p.institutions.join(", "))}</div>` : ""}
-          <div><strong>Paper Link:</strong> <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></div>
-          <div><strong>Artifacts Released:</strong> ${esc(p.artifacts_released || "None")}</div>
+          <div><strong>Paper Link:</strong> <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.link)}</a></div>
+          ${modalArtHtml}
         </div>
         <div class="panel">
           <div class="panel-head"><span class="panel-title">Technical Summary</span></div>
